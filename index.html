@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Nuor Steel Journey</title>
+  <meta property="og:title" content="Nuor Steel Journey">
+  <meta property="og:image" content="thumb.jpg">
+  <link rel="icon" href="assets/nuor-logo.webp">
+  <meta name="description" content="Scroll to fly from the Nuor Steel tower to the plant and into the mill — Nuor Steel Industry Company." />
+  <style>
+    @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/FirsNeue-Thin.ttf') format('truetype');font-weight:100 300;font-display:swap}
+    @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/FirsNeue-Medium.ttf') format('truetype');font-weight:400 500;font-display:swap}
+    @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/FirsNeue-DemiBold.ttf') format('truetype');font-weight:600 800;font-display:swap}
+
+    /* Theme: the profile's near-black steel with molten-orange accents */
+    :root, .sw-root {
+      --sw-bg: #0d0c0b;
+      --sw-ink: #f6f1ea;
+      --sw-ink-soft: #b9b0a5;
+      --sw-accent: #ff5b1f;
+      --sw-font-display: 'TT Firs Neue', 'Segoe UI', system-ui, sans-serif;
+      --sw-font-body: 'TT Firs Neue', 'Segoe UI', system-ui, sans-serif;
+      color-scheme: dark;
+    }
+    html, body { background: var(--sw-bg); color: var(--sw-ink); }
+
+    /* Brand: the real Nuor Steel logo instead of the generic mark */
+    .sw-brand__mark { width: clamp(70px, 7vw, 96px); height: clamp(63px, 6.3vw, 86px); border-radius: 0; box-shadow: none;
+      background: url('assets/nuor-logo.webp') center / contain no-repeat; filter: drop-shadow(0 4px 18px rgba(0,0,0,.55)); }
+    .sw-brand__name { display: none; }
+
+    /* Quiet, glassy chrome on the dark film */
+    .sw-nav { background: rgba(20,18,16,.55); border-color: rgba(255,255,255,.10); }
+    .sw-nav__item { color: #cfc6bb; letter-spacing: .02em; }
+    .sw-nav__item:hover { color: #fff; }
+    .sw-topcta { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); font-weight: 500; letter-spacing: .04em; backdrop-filter: blur(8px); }
+    .sw-topcta:hover { border-color: var(--sw-accent); color: var(--sw-accent); }
+
+    /* Cinematic vignette over the clips */
+    .sw-stage::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      background: radial-gradient(ellipse 80% 75% at 55% 50%, transparent 52%, rgba(0,0,0,.5) 100%); }
+
+    /* Editorial copy */
+    .sw-copy__num { font-family: var(--sw-font-body); color: rgba(255,255,255,.55); letter-spacing: .18em; }
+    .sw-copy__eyebrow { font-weight: 500; letter-spacing: .22em; }
+    .sw-copy { width: min(40vw, 540px); }
+    .sw-copy__title { font-weight: 500; letter-spacing: -.02em; line-height: 1.06; font-size: clamp(2rem, 3.6vw, 3.25rem); text-wrap: balance; }
+    .sw-copy__body { margin-top: 14px; }
+    .sw-copy__tags { margin-top: 18px; }
+    .sw-copy__cta { margin-top: 20px; }
+    @media (max-width: 860px) { .sw-copy { width: auto; } }
+    .sw-copy__body { color: #e3dcd2; font-weight: 400; }
+    .sw-copy__tags li { color: #fff; font-weight: 500; background: rgba(255,91,31,.14); border-color: rgba(255,91,31,.45); backdrop-filter: blur(6px); }
+    .sw-btn--primary { background: var(--sw-accent); color: #140b06; }
+    .sw-btn--ghost { color: #fff; border-color: rgba(255,255,255,.4); }
+    .sw-route__label { color: #fff; background: rgba(20,18,16,.7); border-color: rgba(255,255,255,.12); }
+    .sw-hint { color: rgba(255,255,255,.7); }
+    .sw-hint i { border-color: rgba(255,255,255,.45); }
+  </style>
+</head>
+<body style="margin:0">
+
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Nuor Steel', href: '#top' },
+      cta: { label: 'nuorsteel.com', href: 'https://www.nuorsteel.com' },
+      hint: 'scroll to begin',
+      crossfade: 0.1,
+      sections: [
+        {
+          id: 'cover', label: 'Nuor Steel',
+          still: 'assets/cover.webp', clip: 'assets/vid/leg0.mp4',
+          accent: '#ff5b1f', scroll: 1.7, linger: 0.35,
+          eyebrow: 'Company Profile',
+          title: 'Powering Ambition.',
+          body: 'Nuor Steel Industry Company makes TMT rebar and steel billets in Al Kharj Industrial City, Saudi Arabia.',
+          tags: ['TMT Rebar', '8–32 mm', 'Billet 100 & 130 mm'],
+        },
+        {
+          id: 'about', label: 'About',
+          still: 'assets/about.webp', clip: 'assets/vid/leg1.mp4',
+          accent: '#ff7a3d', scroll: 2.1, linger: 0.45,
+          eyebrow: 'About Us',
+          title: 'An integrated Saudi manufacturer.',
+          body: 'From a steel trader in 2010 to an integrated melt shop and rolling mill. Today the plant produces over 250,000 tons a year under a certified environmental management system.',
+          tags: ['250,000+ t / year', '250+ people', 'ISO 14001'],
+        },
+        {
+          id: 'vision', label: 'Vision',
+          still: 'assets/vision.webp', clip: 'assets/vid/leg2.mp4',
+          accent: '#ff5b1f', scroll: 1.8, linger: 0.5,
+          eyebrow: 'Vision · Mission · Values',
+          title: 'The first choice for rebar in Saudi Arabia.',
+          body: 'We make lab-tested rebar with smart technology and deliver it on time to every project, guided by quality, sustainability, innovation and measured growth.',
+          tags: ['Quality', 'Sustainability', 'Innovation', 'Strategic Growth'],
+        },
+        {
+          id: 'numbers', label: 'Numbers',
+          still: 'assets/numbers.webp', clip: 'assets/vid/leg3.mp4',
+          accent: '#ff6a2a', scroll: 1.7, linger: 0.45,
+          eyebrow: 'Nuor Steel in Numbers',
+          title: 'Steel at real scale.',
+          body: 'Over 250,000 tons of annual capacity, more than 250 employees, a 35,000 m² site and 30.89% local content, rolling rebar from 8 to 32 mm.',
+          tags: ['Since 2010', '8–32 mm', '3 markets'],
+        },
+        {
+          id: 'journey', label: 'Journey',
+          still: 'assets/journey.webp', clip: 'assets/vid/leg4.mp4',
+          accent: '#ff7a3d', scroll: 1.8, linger: 0.45,
+          eyebrow: 'Our Journey',
+          title: 'From steel trader to integrated manufacturer.',
+          body: 'We started trading steel in 2010, installed our melt shop in 2014, cast our own billets from 2016, added rolling mills in 2020 and began producing TMT rebar in 2023.',
+          tags: ['2014 Melt shop', '2016 Billets', '2020 Rolling mills', '2023 TMT rebar'],
+        },
+        {
+          id: 'technology', label: 'Technology',
+          still: 'assets/technology.webp', clip: 'assets/vid/leg5.mp4',
+          accent: '#ff5b1f', scroll: 1.7, linger: 0.45,
+          eyebrow: 'Technology & Innovation',
+          title: 'Technology at the core of every ton.',
+          body: 'AI and automation monitor production and raise efficiency, robotics cut human error and keep our team safer, and TMT heat treatment gives every bar a hard surface and a ductile core.',
+          tags: ['AI & smart manufacturing', 'Automation & robotics', 'Modern lines'],
+        },
+        {
+          id: 'quality', label: 'Quality',
+          still: 'assets/quality.webp', clip: 'assets/vid/leg6.mp4',
+          accent: '#ff7a3d', scroll: 1.9, linger: 0.5,
+          eyebrow: 'Quality, Lab & Traceability',
+          title: 'Quality, precisely tested.',
+          body: 'No bar leaves the plant before our in-house lab checks it. A German ECM Datensysteme system scans each rebar in 3D to 0.01 mm, and every shipment carries its Mill Test Certificate.',
+          tags: ['3D rib scanning', 'Mill Test Certificate', 'Certified calibration'],
+          cta: { primary: { label: 'Visit nuorsteel.com', href: 'https://www.nuorsteel.com' },
+                 secondary: { label: 'info@nuorsteel.com', href: 'mailto:info@nuorsteel.com' } },
+        },
+      ],
+      connectors: [],   // one continuous forward take: the legs hand off frame-to-frame
+    });
+  </script>
+
+
+</body>
+</html>
